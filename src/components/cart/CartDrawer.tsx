@@ -10,9 +10,8 @@ import {
   FiShoppingBag,
   FiUser,
 } from "react-icons/fi";
-
-import type { OrderRecord } from "../../types/games";
 import { useStore } from "../../context/StoreContext";
+import type { OrderRecord } from "../../types/games";
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -57,8 +56,20 @@ export function CartDrawer({ isOpen, onClose, onOpenAuth }: CartDrawerProps) {
     onClose();
   };
 
-  const handleConfirmOrder = (e: React.FormEvent) => {
+  const handleGoToCheckout = () => {
+    if (cartItems.length === 0) return;
+    setLastOrder(null);
+    setStep("checkout");
+  };
+
+  const handleBackToBag = () => {
+    setLastOrder(null);
+    setStep("bag");
+  };
+
+  const handleConfirmOrder = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (step !== "checkout") return;
     if (!user || address.trim().length < 6) return;
 
     const order = completeCheckout(paymentMethod);
@@ -92,7 +103,7 @@ export function CartDrawer({ isOpen, onClose, onOpenAuth }: CartDrawerProps) {
                 {step === "checkout" && (
                   <button
                     type="button"
-                    onClick={() => setStep("bag")}
+                    onClick={handleBackToBag}
                     className="p-1.5 rounded-lg hover:bg-surface-subtle cursor-pointer shrink-0"
                     aria-label="Voltar para sacola"
                   >
@@ -171,28 +182,33 @@ export function CartDrawer({ isOpen, onClose, onOpenAuth }: CartDrawerProps) {
                       </ul>
 
                       {/* Cálculo de frete na sacola */}
-                      <form
-                        onSubmit={(e) => {
-                          e.preventDefault();
-                          calculateShipping(cepInput);
-                        }}
-                        className="p-3.5 rounded-xl bg-surface-subtle space-y-2"
-                      >
-                        <label className="flex items-center gap-1.5 text-micro font-bold uppercase text-ink-secondary">
+                      <div className="p-3.5 rounded-xl bg-surface-subtle space-y-2">
+                        <label
+                          htmlFor="drawer-cep-input"
+                          className="flex items-center gap-1.5 text-micro font-bold uppercase text-ink-secondary"
+                        >
                           <FiTruck className="shrink-0" />
                           Frete por CEP
                         </label>
                         <div className="flex gap-2">
                           <input
+                            id="drawer-cep-input"
                             type="text"
                             maxLength={9}
                             value={cepInput}
                             onChange={(e) => setCepInput(e.target.value)}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter") {
+                                e.preventDefault();
+                                calculateShipping(cepInput);
+                              }
+                            }}
                             placeholder="00000-000"
                             className="flex-1 min-w-0 h-9 px-3 rounded-lg bg-surface-elevated text-xs text-ink-primary focus:outline-none focus:ring-1 focus:ring-border-strong"
                           />
                           <button
-                            type="submit"
+                            type="button"
+                            onClick={() => calculateShipping(cepInput)}
                             className="h-9 px-3.5 rounded-lg bg-surface-inverse text-ink-inverse text-xs font-semibold hover:opacity-90 cursor-pointer shrink-0 whitespace-nowrap"
                           >
                             Calcular
@@ -210,7 +226,7 @@ export function CartDrawer({ isOpen, onClose, onOpenAuth }: CartDrawerProps) {
                             )
                           </p>
                         )}
-                      </form>
+                      </div>
                     </>
                   )}
                 </>
@@ -260,10 +276,14 @@ export function CartDrawer({ isOpen, onClose, onOpenAuth }: CartDrawerProps) {
 
                   {/* Endereço de entrega */}
                   <div className="space-y-1.5">
-                    <label className="block text-micro font-bold uppercase text-ink-secondary">
+                    <label
+                      htmlFor="checkout-address-input"
+                      className="block text-micro font-bold uppercase text-ink-secondary"
+                    >
                       Endereço de entrega
                     </label>
                     <input
+                      id="checkout-address-input"
                       type="text"
                       required
                       value={address}
@@ -376,8 +396,9 @@ export function CartDrawer({ isOpen, onClose, onOpenAuth }: CartDrawerProps) {
 
                 {step === "bag" ? (
                   <button
+                    key="go-to-checkout"
                     type="button"
-                    onClick={() => setStep("checkout")}
+                    onClick={handleGoToCheckout}
                     className="w-full h-11 px-4 rounded-lg bg-surface-inverse text-ink-inverse text-xs font-semibold flex items-center justify-center gap-2 hover:opacity-90 cursor-pointer whitespace-nowrap"
                   >
                     <span>Ir para o checkout</span>
@@ -385,6 +406,7 @@ export function CartDrawer({ isOpen, onClose, onOpenAuth }: CartDrawerProps) {
                   </button>
                 ) : (
                   <button
+                    key="submit-order"
                     type="submit"
                     form="checkout-form"
                     disabled={!user || address.trim().length < 6}
