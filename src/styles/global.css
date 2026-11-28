@@ -1,0 +1,112 @@
+@import 'tailwindcss';
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ==========================================
+   1. IMPORTAÇÃO DA FONTE GILROY
+   ========================================== */
+@font-face {
+  font-family: 'Gilroy';
+  src: url('/fonts/Gilroy-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gilroy';
+  src: url('/fonts/Gilroy-Medium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gilroy';
+  src: url('/fonts/Gilroy-SemiBold.woff') format('woff');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gilroy';
+  src: url('/fonts/Gilroy-Bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  /* ==========================================
+     1. BREAKPOINTS FIÉIS AO FIGMA
+     ========================================== */
+  --breakpoint-sm: 20rem;     /* 320px  (Mobile) */
+  --breakpoint-md: 48rem;     /* 768px  (Tablet) */
+  --breakpoint-lg: 72rem;     /* 1152px (Desktop 1) */
+  --breakpoint-xl: 90rem;     /* 1440px (Desktop 2) */
+  --breakpoint-2xl: 120rem;   /* 1920px (Ultrawide) */
+
+  /* ==========================================
+     2. TIPOGRAFIA & FONTE GILROY
+     ========================================== */
+  --font-sans: 'Gilroy', ui-sans-serif, system-ui, sans-serif;
+
+  --text-micro: clamp(0.688rem, 1vw, 0.75rem);
+  --text-mini: clamp(0.75rem, 1.2vw, 0.813rem);
+  --text-xs: clamp(0.813rem, 1.5vw, 0.875rem);
+  --text-sm: clamp(0.875rem, 2vw, 1rem);
+  --text-base: clamp(1rem, 2.2vw, 1.125rem);
+  --text-xl: clamp(1.25rem, 2.5vw, 1.5rem);
+  --text-3xl: clamp(1.625rem, 3vw, 1.875rem);
+  --text-4xl: clamp(1.875rem, 4vw, 2.125rem);
+
+  /* ==========================================
+     3. TOKENS SEMÂNTICOS DE COR (USJ Games)
+     ========================================== */
+  /* Superfícies */
+  --color-surface-canvas: #F7F6F1;     /* Fundo principal da página */
+  --color-surface-subtle: #EAECE3;     /* Containers, cards de apoio e hero */
+  --color-surface-elevated: #FFFFFF;   /* Cards de produto e modais */
+  --color-surface-inverse: #20221F;    /* Topbar, newsletter e botões primários */
+
+  /* Tipografia */
+  --color-ink-primary: #20221F;        /* Títulos, preços e textos principais */
+  --color-ink-secondary: #6F706C;      /* Subtítulos, metadados e labels */
+  --color-ink-inverse: #F7F6F1;        /* Texto sobre fundos escuros */
+
+  /* Bordas e Divisores */
+  --color-border-subtle: #C6BDB4;      /* Linhas divisórias e bordas de cards */
+  --color-border-strong: #20221F;      /* Bordas ativas e foco */
+
+  /* Destaque e Conversão */
+  --color-accent-primary: #D5F36B;     /* Selos de destaque, banner trade-in e CTA */
+  --color-accent-hover: #C4E456;       /* Hover sobre o destaque principal */
+
+  /* Tons de Apoio / Categorias (Plataformas & Curadoria) */
+  --color-tone-warm: #BE9C70;          /* Apoio retrô / edição clássica */
+  --color-tone-deep: #5D2611;          /* Apoio colecionador / madeira */
+  --color-tone-alert: #D26638;         /* Urgência / última unidade / disputa */
+  --color-tone-verified: #507440;      /* Verificado / testado / estoque ok */
+}
+
+/* ==========================================
+   4. APLICAÇÃO GLOBAL
+   ========================================== */
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-surface-canvas);
+    color: var(--color-ink-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  img, svg {
+    max-width: 100%;
+    height: auto;
+  }
+}
