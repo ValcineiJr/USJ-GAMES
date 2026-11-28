@@ -19,7 +19,7 @@ import {
 
 import { StoreProvider, useStore } from "./context/StoreContext";
 import { GameCard } from "./components/catalog/GameCard";
-import { GameDetailModal } from "./components/catalog/GameDetailModal";
+import { GameDetailModal } from "./components/modals/GameDetailModal";
 import { CartDrawer } from "./components/cart/CartDrawer";
 import { AuthAccountModal } from "./components/modals/AuthAccountModal";
 import { TradeInModal } from "./components/modals/TradeInModal";

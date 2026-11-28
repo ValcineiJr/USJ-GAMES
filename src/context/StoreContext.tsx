@@ -23,6 +23,7 @@ interface StoreContextValue {
   favoriteIds: string[];
   soldIds: string[];
   shipping: ShippingQuote | null;
+  shippingCost: number;
   user: MockUser | null;
   orders: OrderRecord[];
   addToCart: (game: GameProduct) => boolean;
@@ -53,6 +54,9 @@ const STORAGE_KEYS = {
   shipping: "usj_games_shipping_v1",
 };
 
+const FREE_SHIPPING_MIN = 299;
+const DEFAULT_SHIPPING_PRICE = 14.9;
+
 function readStorage<T>(key: string, fallback: T): T {
   try {
     const raw = localStorage.getItem(key);
@@ -60,6 +64,43 @@ function readStorage<T>(key: string, fallback: T): T {
   } catch {
     return fallback;
   }
+}
+
+function buildShippingQuote(rawCep: string, subtotal: number): ShippingQuote {
+  const digits = rawCep.replace(/\D/g, "");
+  const formattedCep = `${digits.slice(0, 5)}-${digits.slice(5)}`;
+  const prefix = Number(digits.slice(0, 2));
+  const isFree = subtotal >= FREE_SHIPPING_MIN;
+
+  let quote: ShippingQuote;
+
+  if (prefix >= 20 && prefix <= 28) {
+    quote = {
+      cep: formattedCep,
+      cityLabel: "Rio de Janeiro e Região (RJ)",
+      method: "Entrega Expressa USJ",
+      price: isFree ? 0 : 14.9,
+      days: "1 a 2 dias úteis",
+    };
+  } else if (prefix >= 1 && prefix <= 39) {
+    quote = {
+      cep: formattedCep,
+      cityLabel: "Sudeste (SP / MG / ES)",
+      method: "SEDEX Seguro Colecionador",
+      price: isFree ? 0 : 22.9,
+      days: "2 a 4 dias úteis",
+    };
+  } else {
+    quote = {
+      cep: formattedCep,
+      cityLabel: "Demais regiões do Brasil",
+      method: "PAC / Transportadora Protegida",
+      price: isFree ? 0 : 32.9,
+      days: "4 a 8 dias úteis",
+    };
+  }
+
+  return quote;
 }
 
 export function StoreProvider({ children }: { children: ReactNode }) {
@@ -78,7 +119,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [orders, setOrders] = useState<OrderRecord[]>(() =>
     readStorage(STORAGE_KEYS.orders, []),
   );
-  const [shipping, setShipping] = useState<ShippingQuote | null>(() =>
+  const [savedShipping, setSavedShipping] = useState<ShippingQuote | null>(() =>
     readStorage(STORAGE_KEYS.shipping, null),
   );
 
@@ -103,8 +144,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, [orders]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.shipping, JSON.stringify(shipping));
-  }, [shipping]);
+    localStorage.setItem(STORAGE_KEYS.shipping, JSON.stringify(savedShipping));
+  }, [savedShipping]);
 
   const cartItems = useMemo(
     () =>
@@ -118,6 +159,23 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     () => cartItems.reduce((acc, item) => acc + item.price, 0),
     [cartItems],
   );
+
+  // O frete é recalculado com o subtotal atual, assim o "frete grátis"
+  // some se o cliente remover itens da sacola depois de calcular o CEP.
+  const shipping = useMemo(
+    () =>
+      savedShipping
+        ? buildShippingQuote(savedShipping.cep, cartSubtotal)
+        : null,
+    [savedShipping, cartSubtotal],
+  );
+
+  // Valor único de frete usado na sacola e no pedido finalizado.
+  const shippingCost = shipping
+    ? shipping.price
+    : cartSubtotal >= FREE_SHIPPING_MIN
+      ? 0
+      : DEFAULT_SHIPPING_PRICE;
 
   const addToCart = (game: GameProduct) => {
     if (soldIds.includes(game.id)) {
@@ -165,39 +223,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       return null;
     }
 
-    const formattedCep = `${digits.slice(0, 5)}-${digits.slice(5)}`;
-    const prefix = Number(digits.slice(0, 2));
-    const isFree = cartSubtotal >= 299;
+    const quote = buildShippingQuote(digits, cartSubtotal);
 
-    let quote: ShippingQuote;
-
-    if (prefix >= 20 && prefix <= 28) {
-      quote = {
-        cep: formattedCep,
-        cityLabel: "Rio de Janeiro e Região (RJ)",
-        method: "Entrega Expressa USJ",
-        price: isFree ? 0 : 14.9,
-        days: "1 a 2 dias úteis",
-      };
-    } else if (prefix >= 1 && prefix <= 39) {
-      quote = {
-        cep: formattedCep,
-        cityLabel: "Sudeste (SP / MG / ES)",
-        method: "SEDEX Seguro Colecionador",
-        price: isFree ? 0 : 22.9,
-        days: "2 a 4 dias úteis",
-      };
-    } else {
-      quote = {
-        cep: formattedCep,
-        cityLabel: "Demais regiões do Brasil",
-        method: "PAC / Transportadora Protegida",
-        price: isFree ? 0 : 32.9,
-        days: "4 a 8 dias úteis",
-      };
-    }
-
-    setShipping(quote);
+    setSavedShipping(quote);
     toast.success(
       quote.price === 0
         ? `Frete grátis aplicado para ${quote.cep}!`
@@ -286,7 +314,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       cep: "21710-000",
       cityLabel: "Realengo • Rio de Janeiro (RJ)",
       method: "Retirada na loja / Motoboy RJ",
-      price: cartSubtotal >= 299 ? 0 : 12.9,
+      price: shippingCost,
       days: "Hoje ou 1 dia útil",
     };
 
@@ -328,6 +356,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         favoriteIds,
         soldIds,
         shipping,
+        shippingCost,
         user,
         orders,
         addToCart,

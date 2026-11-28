@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   FiX,
@@ -35,6 +35,11 @@ export function GameDetailModal({
 
   const [activePhotoIndex, setActivePhotoIndex] = useState(0);
   const [cepInput, setCepInput] = useState(shipping?.cep ?? "");
+
+  // Ao abrir outro jogo (ou reabrir o modal), volta para a primeira foto.
+  useEffect(() => {
+    setActivePhotoIndex(0);
+  }, [game?.id]);
 
   if (!game) return null;
 

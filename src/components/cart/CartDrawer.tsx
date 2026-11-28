@@ -27,6 +27,7 @@ export function CartDrawer({ isOpen, onClose, onOpenAuth }: CartDrawerProps) {
     cartSubtotal,
     removeFromCart,
     shipping,
+    shippingCost,
     calculateShipping,
     user,
     completeCheckout,
@@ -41,11 +42,6 @@ export function CartDrawer({ isOpen, onClose, onOpenAuth }: CartDrawerProps) {
     useState<OrderRecord["paymentMethod"]>("Pix");
   const [lastOrder, setLastOrder] = useState<OrderRecord | null>(null);
 
-  const shippingCost = shipping
-    ? shipping.price
-    : cartSubtotal >= 299
-      ? 0
-      : 14.9;
   const totalAmount = cartSubtotal + shippingCost;
 
   const handleClose = () => {
