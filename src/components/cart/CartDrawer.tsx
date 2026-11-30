@@ -149,7 +149,7 @@ export function CartDrawer({ isOpen, onClose, onOpenAuth }: CartDrawerProps) {
                             <img
                               src={item.imageUrl}
                               alt={item.title}
-                              className="h-16 w-16 rounded-lg object-cover shrink-0"
+                              className="h-16 w-16 rounded-lg object-contain bg-surface-elevated shrink-0"
                             />
                             <div className="flex-1 min-w-0">
                               <p className="text-micro text-ink-secondary truncate">

@@ -16,10 +16,10 @@ export const GAMES_DATA: GameProduct[] = [
     badge: 'ESCOLHA DA CURADORIA',
     isUniqueUnit: true,
     imageUrl:
-      'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80',
+      'https://cdn.awsli.com.br/800x800/53/53761/produto/146215314/c5e0dc7a7c.jpg',
     gallery: [
-      'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80',
+      'https://www.nintendo.com/eu/media/images/10_share_images/games_15/gamecube_12/SI_GCN_TheLegendOfZeldaTheWindWaker_image1600w.jpg',
+      'https://s2-techtudo.glbimg.com/XMlv1mkalQ22ZgbzRicCqpp12Sc=/0x0:300x200/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_08fbf48bc0524877943fe86e43087e7a/internal_photos/bs/2021/W/B/l6B8DzSRe4LhhlWjmVgQ/glbimg.com-po-tt-f-300x200-2013-10-01-zelda.png',
     ],
     curatorNote:
       'Disco sem riscos profundos, encarte dourado original íntegro e manual completo preservado.',
@@ -40,10 +40,10 @@ export const GAMES_DATA: GameProduct[] = [
     isUniqueUnit: true,
     inActiveCart: true,
     imageUrl:
-      'https://images.unsplash.com/photo-1531525645387-7f14be1bdbbd?auto=format&fit=crop&w=800&q=80',
+      'https://upload.wikimedia.org/wikipedia/pt/7/72/Pok%C3%A9mon_Emerald_cover.png?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=original',
     gallery: [
-      'https://images.unsplash.com/photo-1531525645387-7f14be1bdbbd?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1551103782-8ab07afd45c1?auto=format&fit=crop&w=800&q=80',
+      'https://upload.wikimedia.org/wikipedia/pt/7/72/Pok%C3%A9mon_Emerald_cover.png?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=original',
+      'https://i.redd.it/66lke3c6rrve1.png',
     ],
     curatorNote:
       'Placa original autenticada pela curadoria USJ, label holográfica original e bateria de relógio substituída.',
@@ -63,10 +63,10 @@ export const GAMES_DATA: GameProduct[] = [
     badge: 'ACABOU DE CHEGAR',
     isUniqueUnit: true,
     imageUrl:
-      'https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=800&q=80',
+      'https://cdn.awsli.com.br/600x450/138/138431/produto/30983555/8a2160bfe9.jpg',
     gallery: [
-      'https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1486572788966-cfd3df1f5b42?auto=format&fit=crop&w=800&q=80',
+      'https://cdn.awsli.com.br/600x450/138/138431/produto/30983555/8a2160bfe9.jpg',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcYeBIdZDcNcZSPKAjQHu_B8znF9cLW7z0r-DHctPZOXUj4CHTXoBslzw&s=10',
     ],
     curatorNote:
       'Edição Black Label original, acompanha manual sem dobras e mídia testada do início ao fim.',
@@ -87,7 +87,7 @@ export const GAMES_DATA: GameProduct[] = [
     badge: 'PROMOÇÃO',
     isUniqueUnit: true,
     imageUrl:
-      'https://images.unsplash.com/photo-1592840496694-26d035b52b48?auto=format&fit=crop&w=800&q=80',
+      'https://d5gag3xtge2og.cloudfront.net/producao/33264319/G/metroid.jpg',
     curatorNote:
       'Ótima opção para jogar ou iniciar coleção de GameCube com caixa e manual originais.',
   },
@@ -107,7 +107,7 @@ export const GAMES_DATA: GameProduct[] = [
     badge: 'PROMOÇÃO',
     isUniqueUnit: true,
     imageUrl:
-      'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZoQqktA9B0N19DqSLHWKTmIWz4NtcqxiZnaz4GsgiKVY96_9_3IxNfW0&s=10',
     curatorNote:
       'Blu-ray dual-layer testado e validado, encarte e manual em ótimo estado para PS3.',
   },
@@ -126,7 +126,7 @@ export const GAMES_DATA: GameProduct[] = [
     badge: 'ACHADO RARO',
     isUniqueUnit: true,
     imageUrl:
-      'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80',
+      'https://m.media-amazon.com/images/I/7125-Coq6QL._AC_UF894,1000_QL80_.jpg',
     curatorNote:
       'Clássico de PS3 muito procurado por colecionadores de RPG e ação.',
   },
@@ -145,7 +145,11 @@ export const GAMES_DATA: GameProduct[] = [
     badge: 'ACHADO RARO',
     isUniqueUnit: true,
     imageUrl:
-      'https://images.unsplash.com/photo-1621259182978-fbf93132d53d?auto=format&fit=crop&w=800&q=80',
+      'https://s.pacn.ws/1/p/14/xbox-clear-green-halo-2-collectors-edition-20045.2.jpg?v=rt1l1h&width=798',
+      gallery: [
+        'https://s.pacn.ws/1/p/14/xbox-clear-green-halo-2-collectors-edition-20045.2.jpg?v=rt1l1h&width=798',
+        'https://http2.mlstatic.com/D_NQ_NP_699251-MLB85305667161_052025-O.webp',
+      ],
     curatorNote:
       'Estojo metálico original com marcas leves do tempo, disco bônus e jogo principal funcionando perfeitamente.',
   },
@@ -164,7 +168,7 @@ export const GAMES_DATA: GameProduct[] = [
     badge: 'ACABOU DE CHEGAR',
     isUniqueUnit: true,
     imageUrl:
-      'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80',
+      'https://m.media-amazon.com/images/I/91w7h1aUAdL.jpg',
     curatorNote:
       'GD-ROM impecável, acrílico sem trincas e manual colorido preservado.',
   },
@@ -184,7 +188,7 @@ export const GAMES_DATA: GameProduct[] = [
     badge: 'PROMOÇÃO',
     isUniqueUnit: true,
     imageUrl:
-      'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80',
+      'https://a-static.mlcdn.com.br/450pxx450px/jogo-bloodborne-game-of-the-year-edition-ps4-midia-fisica-novo-lacrado-sony/einerdgames/p4-l-bbornegoty/b73cf4613994de006b163db92d769b82.jpeg',
     curatorNote:
       'DLC The Old Hunters inclusa no disco, sem necessidade de código resgatável.',
   },
@@ -203,7 +207,7 @@ export const GAMES_DATA: GameProduct[] = [
     badge: 'ESCOLHA DA CURADORIA',
     isUniqueUnit: true,
     imageUrl:
-      'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80',
+      'https://cdn.awsli.com.br/2500x2500/138/138431/produto/19484624/a468b2b186.jpg',
     curatorNote:
       'Título removido das lojas digitais — mídia física essencial para rodar no Series X.',
   },
@@ -222,7 +226,7 @@ export const GAMES_DATA: GameProduct[] = [
     badge: 'ACHADO RARO',
     isUniqueUnit: true,
     imageUrl:
-      'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80',
+      'https://http2.mlstatic.com/D_NQ_NP_861466-MLB109556562329_032026-O.webp',
     curatorNote:
       'Clássico absoluto de PS1 com encarte e disco verificados na leitura óptica.',
   },
@@ -242,7 +246,7 @@ export const GAMES_DATA: GameProduct[] = [
     badge: 'PROMOÇÃO',
     isUniqueUnit: true,
     imageUrl:
-      'https://images.unsplash.com/photo-1531525645387-7f14be1bdbbd?auto=format&fit=crop&w=800&q=80',
+      'https://http2.mlstatic.com/D_NQ_NP_965867-MLB115566244186_092026-O.webp',
     curatorNote:
       'Cartucho original testado em hardware clássico, contatos limpos e funcionamento estável.',
   },
@@ -262,7 +266,7 @@ export const GAMES_DATA: GameProduct[] = [
     badge: 'PROMOÇÃO',
     isUniqueUnit: true,
     imageUrl:
-      'https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=800&q=80',
+      'https://images.kabum.com.br/produtos/fotos/sync_mirakl/196780/Jogo-Red-Dead-Redemption-game-Of-The-Year-Ps3_1667232500_gg.jpg',
     curatorNote:
       'Inclui expansão Undead Nightmare no disco físico, ideal para PS3 ou retrocompatibilidade.',
   },
@@ -281,7 +285,7 @@ export const GAMES_DATA: GameProduct[] = [
     badge: 'ESCOLHA DA CURADORIA',
     isUniqueUnit: true,
     imageUrl:
-      'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80',
+      'https://www.europanet.com.br/image_gen/resizeimg.php?cod_produto=91005',
     curatorNote:
       'Um dos melhores beat-em-ups da era 16-bit, trilha sonora icônica e caixa preservada.',
   },

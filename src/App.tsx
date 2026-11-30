@@ -753,7 +753,7 @@ export function App() {
     <StoreProvider>
       <Storefront />
       <ToastContainer
-        position="bottom-right"
+        position="bottom-left"
         autoClose={2600}
         newestOnTop
         theme="dark"

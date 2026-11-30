@@ -133,11 +133,18 @@ export function GameDetailModal({
           {/* Galeria + Especificações */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
             <div className="md:col-span-6 space-y-2.5">
-              <div className="aspect-[4/3] rounded-xl overflow-hidden bg-surface-subtle border border-border-subtle/50">
+              <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-surface-subtle border border-border-subtle/50">
+                {/* Fundo desfocado: preenche o quadro sem cortar a imagem */}
+                <img
+                  src={currentPhoto}
+                  alt=""
+                  aria-hidden="true"
+                  className={`absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-70 ${isSold ? "grayscale" : ""}`}
+                />
                 <img
                   src={currentPhoto}
                   alt={game.title}
-                  className={`w-full h-full object-cover ${isSold ? "grayscale" : ""}`}
+                  className={`relative w-full h-full object-contain p-2 ${isSold ? "grayscale" : ""}`}
                 />
               </div>
 

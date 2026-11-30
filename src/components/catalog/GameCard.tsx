@@ -56,12 +56,21 @@ export function GameCard({
         <button
           type="button"
           onClick={() => onSelect(game)}
-          className="h-full w-full text-left cursor-pointer"
+          className="relative block h-full w-full text-left cursor-pointer overflow-hidden"
         >
+          {/* Fundo desfocado: preenche o quadro sem cortar a capa */}
+          <img
+            src={game.imageUrl}
+            alt=""
+            aria-hidden="true"
+            className={`absolute inset-0 h-full w-full object-cover scale-110 blur-xl opacity-70 ${
+              isSold ? "grayscale" : ""
+            }`}
+          />
           <img
             src={game.imageUrl}
             alt={game.title}
-            className={`h-full w-full object-cover transition-transform duration-300 ${
+            className={`relative h-full w-full object-contain p-2 transition-transform duration-300 ${
               isSold ? "grayscale" : "group-hover:scale-105"
             }`}
           />
